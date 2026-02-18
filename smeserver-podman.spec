@@ -5,7 +5,7 @@ Summary: This is what smeserver-podman does.
 Name: %{name}
 Version: %{version}
 Release: %{release}%{?dist}
-Source: %{name}-%{version}.tar.gz
+Source: %{name}-%{version}.tar.xz
 License: GNU GPL version 2
 Group: SMEserver/addon
 BuildRoot: %{_tmppath}/%{name}-buildroot
@@ -33,9 +33,11 @@ perl createlinks
 rm -rf $RPM_BUILD_ROOT
 (cd root   ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-filelist
+
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
 > %{name}-%{version}-filelist
-#echo "%doc COPYING"  >> %{name}-%{version}-filelist
+echo "%doc COPYING"  > %{name}-%{version}-filelist
+
 #--dir <dir> 'attr(755,user,grp)' \
 #--file <file> 'attr(755,root,root)' \
 
@@ -43,13 +45,22 @@ rm -f %{name}-%{version}-filelist
 cd ..
 rm -rf %{name}-%{version}
 
+%files -f %{name}-%{version}-filelist
+%defattr(-,root,root)
+
+
 %pre
-
 %preun
-
 %post
+
+# Add config directories if they don't exist
+if [[ ! -d /home/e-smith/files/podman/configs ]]; then
+    mkdir -p /home/e-smith/files/podman/configs;
+fi
+
+if [[ ! -d /usr/lib/systemd/system/podman.service.d ]]; then
+    mkdir -p /usr/lib/systemd/system/podman.service.d;
+fi
 
 %postun
 #uninstall
-%files -f %{name}-%{version}-filelist
-%defattr(-,root,root)
