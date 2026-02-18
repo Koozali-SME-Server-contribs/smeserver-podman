@@ -19,8 +19,8 @@ AutoReqProv: no
 Koozali SME package to configure podman
 
 %changelog
-* Day MMMM DD YYYY <brianr@koozali.org> 1.0-1.sme
-- Initial code - create RPM [SME:99999]
+* Wed Feb 18 2026 John Crisp <jcrisp@safeandsoundit.co.uk>  1.0-1.sme
+- Initial code - create RPM
 
 %prep
 
