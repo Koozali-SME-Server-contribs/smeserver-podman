@@ -3,7 +3,7 @@ NAME := smeserver-podman
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common
-	for d in common ../common ../../common ; do if [ -f "$d/Makefile.common" ] ; then echo "$d/Makefile.common" ; break ; fi ; done
+	for d in common ../common ../../common ; do if [ -f "$$d/Makefile.common" ] ; then echo "$$d/Makefile.common" ; break ; fi ; done
 endef
 
 MAKEFILE_COMMON := $(shell $(call find-makefile-common))
@@ -18,7 +18,7 @@ MAKEFILE_COMMON := $(shell $(checkout-makefile-common))
 else
 # update with a git pull
 define pull_latest_common
-	for d in common ../common ../../common ; do if [ -f "$d/Makefile.common" ] ; then ( cd "$d" && git pull ) ; break ; fi ; done
+	for d in common ../common ../../common ; do if [ -f "$$d/Makefile.common" ] ; then ( cd "$$d" && git pull ) ; break ; fi ; done
 endef
 # display result
 RESULT = $(shell $(call pull_latest_common))
