@@ -14,7 +14,7 @@ foreach my $file (
     /etc/systemd/system-preset/49-koozali.preset
     /usr/lib/systemd/system/podman.service.d/50koozali.conf
     /usr/lib/systemd/system/podman-restart.service.d/50koozali.conf
-    /usr/containers/storage.conf
+    /usr/share/containers/storage.conf
     )
     )
 {
@@ -25,7 +25,7 @@ foreach my $file (
     qw(
     /usr/lib/systemd/system/podman.service.d/50koozali.conf
     /usr/lib/systemd/system/podman-restart.service.d/50koozali.conf
-    /usr/containers/storage.conf
+    /usr/share/containers/storage.conf
     )
     )
 {
