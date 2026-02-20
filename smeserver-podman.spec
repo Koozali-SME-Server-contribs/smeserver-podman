@@ -1,6 +1,6 @@
 %define name smeserver-podman
 %define version 1.0
-%define release 2
+%define release 3
 Summary: Contrib to manage basic podman setup
 Name: %{name}
 Version: %{version}
@@ -22,6 +22,13 @@ AutoReqProv: no
 Koozali SME package to configure podman
 
 %changelog
+* Fri Feb 20 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-4.sme
+- Add createlinks for /usr/container/storage.conf
+- Add config DB entries for podman and podman-restart
+
+* Thu Feb 19 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-3.sme
+- Add podman-restart service
+
 * Wed Feb 18 2026 John Crisp <jcrisp@safeandsoundit.co.uk>  1.0-2.sme
 - Tidy up spec file
 
@@ -38,10 +45,10 @@ Koozali SME package to configure podman
 perl createlinks
 
 %install
-rm -rf $$RPM_BUILD_ROOT
-(cd root   ; find . -depth -print | cpio -dump $$RPM_BUILD_ROOT)
+rm -rf $RPM_BUILD_ROOT
+(cd root   ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-filelist
-/sbin/e-smith/genfilelist $$RPM_BUILD_ROOT \
+/sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
 > %{name}-%{version}-filelist
 #echo "%doc COPYING"  >> %{name}-%{version}-filelist
 #--dir <dir> 'attr(755,user,grp)' \
