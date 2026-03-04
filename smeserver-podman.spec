@@ -1,6 +1,6 @@
 %define name smeserver-podman
 %define version 1.0
-%define release 5
+%define release 6
 Summary: Contrib to manage basic podman setup
 Name: %{name}
 Version: %{version}
@@ -22,6 +22,9 @@ AutoReqProv: no
 Koozali SME package to configure podman
 
 %changelog
+* Wed Mar 04 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-6.sme
+- Fix the post install scripts
+
 * Fri Feb 20 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-5.sme
 - Trying to fix configuration file and storage path
 - Move config file to /usr/share/container/storage.conf
@@ -79,22 +82,23 @@ if [[ ! -d /usr/lib/systemd/system/podman.service.d ]]; then
 fi
 
 if [[ -f /etc/containers/storage.conf ]]; then
-    podman stop;
-    mv /etc/containers/storage.conf;
+    /usr/bin/systemctl stop podman;
+    /usr/bin/systemctl stop podman-service;
+    mv /etc/containers/storage.conf /etc/containers/storage.old;
 fi
 
 echo ""
 echo "###################################################"
-echo "*"
-echo "see https://wiki.contribs.org/Podman"
-echo "*"
+echo " *"
+echo " See https://wiki.contribs.org/Podman"
+echo " *"
 echo "###################################################"
 echo ""
 echo "###################################################"
-echo "*"
-echo "Please run smeserver-podman-update and then"
-echo "Run signal-post-upgrade;signal-event reboot"
-echo "*"
+echo " *"
+echo " Please run smeserver-podman-update and then"
+echo " Run signal-post-upgrade;signal-event reboot"
+echo " *"
 echo "###################################################"
 echo ""
 
