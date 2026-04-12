@@ -15,6 +15,7 @@ foreach my $file (
     /usr/lib/systemd/system/podman.service.d/50koozali.conf
     /usr/lib/systemd/system/podman-restart.service.d/50koozali.conf
     /usr/share/containers/storage.conf
+    /home/e-smith/files/podman/configs/docker-compose.yml
     )
     )
 {
@@ -26,6 +27,7 @@ foreach my $file (
     /usr/lib/systemd/system/podman.service.d/50koozali.conf
     /usr/lib/systemd/system/podman-restart.service.d/50koozali.conf
     /usr/share/containers/storage.conf
+    /home/e-smith/files/podman/configs/docker-compose.yml
     )
     )
 {
@@ -34,7 +36,6 @@ foreach my $file (
             post-upgrade
             console-save
             bootstrap-console-save
-            smeserver-docker-update
         )
     );
 } ## end foreach my $file ( qw( /etc/docker/daemon.json...))

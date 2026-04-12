@@ -1,6 +1,6 @@
 %define name smeserver-podman
 %define version 1.0
-%define release 6
+%define release 7
 Summary: Contrib to manage basic podman setup
 Name: %{name}
 Version: %{version}
@@ -22,8 +22,12 @@ AutoReqProv: no
 Koozali SME package to configure podman
 
 %changelog
+* Sun Apr 12 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-7.sme
+- Fix borked docker-compose.yml
+- Remove unnecesary podman-service db entry
+
 * Wed Mar 04 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-6.sme
-- Fix the post install scripts
+- Fix the post install scripts [SME: 13455]
 
 * Fri Feb 20 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-5.sme
 - Trying to fix configuration file and storage path
@@ -108,3 +112,5 @@ echo ""
 %files -f %{name}-%{version}-filelist
 %defattr(-,root,root)
 
+# And this?
+# rm -rf /usr/lib/systemd/system/podman.service.d
