@@ -1,6 +1,6 @@
 %define name smeserver-podman
 %define version 1.0
-%define release 7
+%define release 8
 Summary: Contrib to manage basic podman setup
 Name: %{name}
 Version: %{version}
@@ -22,6 +22,9 @@ AutoReqProv: no
 Koozali SME package to configure podman
 
 %changelog
+* Fri Oct 02 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-8.sme
+- Fix missing podman-restart.service.d directory
+
 * Sun Apr 12 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 1.0-7.sme
 - Fix borked docker-compose.yml
 - Remove unnecesary podman-service db entry
@@ -85,6 +88,10 @@ if [[ ! -d /usr/lib/systemd/system/podman.service.d ]]; then
     mkdir -p /usr/lib/systemd/system/podman.service.d;
 fi
 
+if [[ ! -d /usr/lib/systemd/system/podman-restart.service.d ]]; then
+    mkdir -p /usr/lib/systemd/system/podman-restart.service.d;
+fi
+
 if [[ -f /etc/containers/storage.conf ]]; then
     /usr/bin/systemctl stop podman;
     /usr/bin/systemctl stop podman-service;
@@ -100,7 +107,7 @@ echo "###################################################"
 echo ""
 echo "###################################################"
 echo " *"
-echo " Please run smeserver-podman-update and then"
+echo " Please run signal-event smeserver-podman-update and then"
 echo " Run signal-post-upgrade;signal-event reboot"
 echo " *"
 echo "###################################################"
